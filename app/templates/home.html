@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}} - DjanGo Framework</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        .message {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .feature {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .api-demo {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            text-align: left;
+        }
+        code {
+            background: #e9ecef;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Menlo', monospace;
+        }
+        .users-list {
+            margin-top: 1rem;
+            text-align: left;
+        }
+        .user-item {
+            padding: 0.5rem;
+            background: white;
+            margin: 0.5rem 0;
+            border-radius: 3px;
+            border-left: 3px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 {{.title}}</h1>
+        <p class="message">{{.message}}</p>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>⚡ 빠른 성능</h3>
+                <p>Go의 강력한 성능</p>
+            </div>
+            <div class="feature">
+                <h3>🛡️ 타입 안정성</h3>
+                <p>컴파일 타임 검증</p>
+            </div>
+            <div class="feature">
+                <h3>🔌 미들웨어</h3>
+                <p>유연한 미들웨어 시스템</p>
+            </div>
+            <div class="feature">
+                <h3>💾 ORM</h3>
+                <p>간편한 데이터베이스 조작</p>
+            </div>
+        </div>
+
+        {{if .users}}
+        <div class="users-list">
+            <h3>등록된 사용자들:</h3>
+            {{range .users}}
+            <div class="user-item">👤 {{.}}</div>
+            {{end}}
+        </div>
+        {{end}}
+
+        <div class="api-demo">
+            <h3>🔗 API 엔드포인트 예시:</h3>
+            <p><code>GET /api/v1/users</code> - 모든 사용자 조회</p>
+            <p><code>POST /api/v1/users</code> - 새 사용자 생성</p>
+            <p><code>GET /api/v1/users/:id</code> - 특정 사용자 조회</p>
+            <p><code>PUT /api/v1/users/:id</code> - 사용자 정보 수정</p>
+            <p><code>DELETE /api/v1/users/:id</code> - 사용자 삭제</p>
+        </div>
+    </div>
+</body>
+</html>
